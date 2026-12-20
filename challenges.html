@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifold Studio · Layer puzzles</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='7' fill='%23d4518a'/%3E%3Crect x='7' y='7' width='9' height='9' rx='1.2' fill='%2324201f'/%3E%3Cpath d='M18 7h9v9z' fill='%23fbf8f2'/%3E%3Cpath d='M19 34 34 19v8a7 7 0 0 1-7 7z' fill='%23ee9fc2'/%3E%3Cpath d='M19 34 34 19H19z' fill='%23e6ded3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="manifold.css">
+</head>
+<body>
+<header class="mf-top">
+  <div class="mf-brand">
+    <svg class="mf-mark" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="7" fill="#d4518a"/>
+      <rect x="7" y="7" width="9" height="9" rx="1.2" fill="#24201f"/>
+      <path d="M18 7h9v9z" fill="#fbf8f2"/>
+      <path d="M19 34 34 19v8a7 7 0 0 1-7 7z" fill="#ee9fc2"/>
+      <path d="M19 34 34 19H19z" fill="#e6ded3"/>
+    </svg>
+    <div style="min-width:0">
+      <h1>Manifold Studio <em>layer puzzles</em></h1>
+      <p id="status" class="mf-status" role="status" aria-live="polite">Preparing a new puzzle…</p>
+    </div>
+  </div>
+  <nav class="mf-tabs" aria-label="Manifold tools">
+    <a href="index.html">Design</a>
+    <a href="generator.html">Generate</a>
+    <a href="challenges.html" aria-current="page">Layer puzzles</a>
+  </nav>
+  <div class="mf-actions"><button id="keep" class="btn">Save puzzle</button><select id="saved" class="field" aria-label="Load saved puzzle"><option value="">Saved puzzles</option></select></div>
+</header>
+<main class="layers">
+ <section class="panel controls">
+   <div class="seed-row">
+    <label>Technique <select id="kind" class="field"></select></label>
+    <label class="seed">Seed <input class="field" id="seed" spellcheck="false" maxlength="96"></label>
+    <button class="btn" id="reuse">Use seed</button><button id="fresh" class="btn primary go">Generate ↻</button>
+   </div>
+   <p id="rule"></p>
+ </section>
+ <div class="gen-split">
+  <section class="panel">
+   <h2>Choose the folded edges</h2>
+   <p class="note">This is the unfolded pattern. Select the numbered edges that are folded back in the final shape. Blue lines fold, dashed lines stay open. Thin grey lines are given.</p>
+   <svg id="net" role="img" aria-label="Flat pattern with numbered crease choices"></svg>
+   <div id="choices" class="btn-row"></div>
+   <div class="btn-row"><button class="btn primary" id="check">Check creases</button><button class="btn" id="reset">Reset</button><button class="btn" id="hint">Hint</button></div>
+   <p id="result" aria-live="polite"></p>
+  </section>
+  <section class="panel">
+   <h2>Target</h2>
+   <p class="note">Match the letters on the folded shape. The grey base panels are fixed in the positions shown. The layer rule above applies when folding the paper.</p>
+   <svg id="goal" role="img" aria-label="Folded target with registration points"></svg>
+   <details><summary>What was verified?</summary><p class="note" id="proof"></p></details>
+   <div class="btn-row"><button id="show" class="btn">Show 3D solution</button></div>
+  </section>
+ </div>
+ <section id="film" class="panel" hidden>
+  <div class="sim-head"><h2 id="filmTitle"></h2><div class="btn-row"><button class="btn" id="prev" aria-label="Previous stage">←</button><button class="btn primary" id="play">Play</button><button class="btn" id="next" aria-label="Next stage">→</button><button class="btn" id="save">Save video</button></div></div>
+  <canvas width="900" height="700" id="movie"></canvas>
+  <input id="timeline" aria-label="Scrub through the solution" type="range" step=".001" min="0" max="1" value="0">
+ </section>
+</main>
+<script src="triangleSolver.js"></script>
+<script src="paperRaster.js"></script>
+<script src="layerPuzzle.js"></script>
+<script src="layerPlayer.js"></script>
+<script src="challenges.js"></script>
+</body></html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifold Studio · Puzzle designer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='7' fill='%23d4518a'/%3E%3Crect x='7' y='7' width='9' height='9' rx='1.2' fill='%2324201f'/%3E%3Cpath d='M18 7h9v9z' fill='%23fbf8f2'/%3E%3Cpath d='M19 34 34 19v8a7 7 0 0 1-7 7z' fill='%23ee9fc2'/%3E%3Cpath d='M19 34 34 19H19z' fill='%23e6ded3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="manifold.css">
+</head>
+<body>
+<header class="mf-top">
+  <div class="mf-brand">
+    <svg class="mf-mark" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="7" fill="#d4518a"/>
+      <rect x="7" y="7" width="9" height="9" rx="1.2" fill="#24201f"/>
+      <path d="M18 7h9v9z" fill="#fbf8f2"/>
+      <path d="M19 34 34 19v8a7 7 0 0 1-7 7z" fill="#ee9fc2"/>
+      <path d="M19 34 34 19H19z" fill="#e6ded3"/>
+    </svg>
+    <div style="min-width:0">
+      <h1>Manifold Studio <em>designer</em></h1>
+      <p id="status" class="mf-status" role="status" aria-live="polite">9×9 board ready</p>
+    </div>
+  </div>
+  <nav class="mf-tabs" aria-label="Manifold tools">
+    <a href="index.html" aria-current="page">Design</a>
+    <a href="generator.html">Generate</a>
+    <a href="challenges.html">Layer puzzles</a>
+  </nav>
+  <div class="mf-actions">
+    <button id="undoBtn" class="btn icon" type="button" title="Undo (⌘Z)" aria-label="Undo"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M5.5 3 2.5 6l3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6h6.5a3.5 3.5 0 0 1 0 7H7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <button id="redoBtn" class="btn icon" type="button" title="Redo (⇧⌘Z)" aria-label="Redo"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M10.5 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 6H6.5a3.5 3.5 0 0 0 0 7H9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <button id="clearBtn" class="btn danger" type="button">Clear</button>
+    <button id="printBtn" class="btn" type="button">Print</button>
+  </div>
+</header>
+
+<main class="mf-main">
+  <section class="mf-stage has-rail" aria-label="Puzzle designer">
+    <div class="sheet-stage">
+      <div id="board" class="sheet interactive" tabindex="0" aria-label="Editable 9 by 9 puzzle board. Arrow keys move the selection; number keys paint."></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tools" role="toolbar" aria-label="Paint">
+        <button class="tool active" type="button" data-tool="." title="Blank sheet (key 1)"><span class="cell swatch" data-value="."></span><span class="tl">Blank</span></button>
+        <button class="tool" type="button" data-tool="W" title="White square (key 2)"><span class="cell swatch" data-value="W"></span><span class="tl">White</span></button>
+        <button class="tool" type="button" data-tool="X" title="Black square (key 3)"><span class="cell swatch" data-value="X"></span><span class="tl">Black</span></button>
+        <button class="tool" type="button" data-tool="w" title="White half-square (key 4)"><span class="cell swatch" data-swatch="w" data-value="wNW"></span><span class="tl">White half</span></button>
+        <button class="tool" type="button" data-tool="x" title="Black half-square (key 5)"><span class="cell swatch" data-swatch="x" data-value="xNW"></span><span class="tl">Black half</span></button>
+        <button class="tool" type="button" data-tool="wb" title="Split square, white and black halves (key 6)"><span class="cell swatch" data-swatch="wb" data-value="wbNW"></span><span class="tl">Split</span></button>
+      </div>
+      <div class="compass-wrap">
+        <div id="compass" class="compass dim" role="group" aria-label="Corner for half-squares">
+          <button class="corner active" type="button" data-corner="NW" title="Top-left corner (Q)" aria-label="Top-left corner"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12L1 13z" fill="currentColor"/></svg></button>
+          <span class="dot"></span>
+          <button class="corner" type="button" data-corner="NE" title="Top-right corner (E)" aria-label="Top-right corner"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h12v12z" fill="currentColor"/></svg></button>
+          <span class="dot"></span>
+          <span class="hub"><span id="cornerPreview" class="cell swatch" data-value="xNW" title="What a click paints"></span></span>
+          <span class="dot"></span>
+          <button class="corner" type="button" data-corner="SW" title="Bottom-left corner (Z)" aria-label="Bottom-left corner"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12H1z" fill="currentColor"/></svg></button>
+          <span class="dot"></span>
+          <button class="corner" type="button" data-corner="SE" title="Bottom-right corner (C)" aria-label="Bottom-right corner"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 1v12H1z" fill="currentColor"/></svg></button>
+        </div>
+        <span class="label">Corner</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="mf-side" aria-label="Balance, library and notation">
+    <section class="panel" aria-labelledby="balanceTitle">
+      <div class="panel-head"><h2 id="balanceTitle">Balance</h2><span class="label">16 of each to save</span></div>
+      <div class="meters">
+        <div class="meter" id="blackMeter" data-kind="black">
+          <span class="m-name"><i class="m-chip"></i>Black</span>
+          <span class="m-val"><b id="blackVal">0</b> / 16</span>
+          <span class="m-bar"><i></i></span>
+        </div>
+        <div class="meter" id="whiteMeter" data-kind="white">
+          <span class="m-name"><i class="m-chip"></i>White</span>
+          <span class="m-val"><b id="whiteVal">0</b> / 16</span>
+          <span class="m-bar"><i></i></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="libraryTitle">
+      <div class="panel-head"><h2 id="libraryTitle">Library</h2><span id="slotStatus" class="label">0 saved</span></div>
+      <div class="slot-pick">
+        <label for="slotNumber">Puzzle</label>
+        <input id="slotNumber" class="field" type="number" min="1" max="100" value="89" inputmode="numeric">
+        <button id="saveSlotBtn" class="btn primary sm" type="button">Save</button>
+        <button id="loadSlotBtn" class="btn sm" type="button">Load</button>
+        <button id="deleteSlotBtn" class="btn sm danger" type="button">Delete</button>
+      </div>
+      <a id="sourceSolution" class="video-link" hidden target="_blank" rel="noopener noreferrer"></a>
+      <div id="slotGrid" class="slot-grid" aria-label="Saved puzzle slots"></div>
+      <div class="slot-meta">
+        <span class="label">Click a design to open it</span>
+        <span class="btn-row">
+          <button id="importFileBtn" class="btn sm" type="button">Import file</button>
+          <button id="exportSavedBtn" class="btn sm" type="button">Download all</button>
+        </span>
+      </div>
+      <input id="importFileInput" type="file" accept=".json,application/json" hidden>
+    </section>
+
+    <section class="panel print-keep" aria-labelledby="notationTitle">
+      <div class="panel-head"><h2 id="notationTitle">Notation</h2><button id="copyBtn" class="btn sm quiet" type="button">Copy</button></div>
+      <textarea id="notation" class="code" rows="9" spellcheck="false" aria-label="Grid notation"></textarea>
+      <div class="panel-foot">
+        <button id="importBtn" class="btn sm" type="button">Apply to board</button>
+        <span class="chips" aria-label="Sample puzzles">
+          <span class="label">Samples</span>
+          <button id="sample1Btn" class="btn sm quiet" type="button" disabled>1</button>
+          <button id="sample25Btn" class="btn sm quiet" type="button" disabled>25</button>
+          <button id="sample73Btn" class="btn sm quiet" type="button" disabled>73</button>
+        </span>
+      </div>
+    </section>
+
+    <details class="panel" id="keysPanel">
+      <summary><h2>Keyboard &amp; notation</h2><span class="chev" aria-hidden="true">›</span></summary>
+      <div class="keys">
+        <kbd>1–6</kbd><span>choose a paint (in toolbar order), paint the selected square and step right</span>
+        <kbd>Q E Z C</kbd><span>half-square corner: top-left, top-right, bottom-left, bottom-right</span>
+        <kbd>Arrows</kbd><span>move the selection</span>
+        <kbd>Space</kbd><span>paint the selected square</span>
+        <kbd>⌘Z</kbd><span>undo, with ⇧ to redo</span>
+      </div>
+      <p class="note">Drag across the sheet to paint. With a half-square paint, the corner follows the part of the square you press. In the notation, <code>.</code> is blank, <code>W</code> and <code>X</code> are white and black squares, <code>wNE</code> or <code>xSW</code> is a half-square in that corner, and <code>wbNW</code> is a split square, white in that corner.</p>
+    </details>
+  </aside>
+</main>
+
+<script src="board.js"></script>
+<script src="designer.js"></script>
+<script src="printSheet.js"></script>
+</body>
+</html>

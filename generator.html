@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifold Studio · Puzzle generator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='7' fill='%23d4518a'/%3E%3Crect x='7' y='7' width='9' height='9' rx='1.2' fill='%2324201f'/%3E%3Cpath d='M18 7h9v9z' fill='%23fbf8f2'/%3E%3Cpath d='M19 34 34 19v8a7 7 0 0 1-7 7z' fill='%23ee9fc2'/%3E%3Cpath d='M19 34 34 19H19z' fill='%23e6ded3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="manifold.css">
+</head>
+<body>
+<header class="mf-top">
+  <div class="mf-brand">
+    <svg class="mf-mark" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="7" fill="#d4518a"/>
+      <rect x="7" y="7" width="9" height="9" rx="1.2" fill="#24201f"/>
+      <path d="M18 7h9v9z" fill="#fbf8f2"/>
+      <path d="M19 34 34 19v8a7 7 0 0 1-7 7z" fill="#ee9fc2"/>
+      <path d="M19 34 34 19H19z" fill="#e6ded3"/>
+    </svg>
+    <div style="min-width:0">
+      <h1>Manifold Studio <em>generator</em></h1>
+      <p id="status" class="mf-status" role="status" aria-live="polite">Preparing a new puzzle…</p>
+    </div>
+  </div>
+  <nav class="mf-tabs" aria-label="Manifold tools">
+    <a href="index.html">Design</a>
+    <a href="generator.html" aria-current="page">Generate</a>
+    <a href="challenges.html">Layer puzzles</a>
+  </nav>
+  <div class="mf-actions">
+    <button id="printBtn" class="btn" type="button">Print</button>
+    <button id="copyBtn" class="btn" type="button">Copy notation</button>
+    <button id="downloadBtn" class="btn" type="button">Download certificate</button>
+  </div>
+</header>
+
+<main class="mf-main">
+  <section class="mf-stage" aria-label="Puzzle generator">
+    <div class="panel controls">
+      <div class="methods" role="radiogroup" aria-label="Puzzle level">
+        <button class="method" type="button" role="radio" aria-checked="false" data-method="beginner">Beginner</button>
+        <button class="method" type="button" role="radio" aria-checked="false" data-method="intermediate">Intermediate</button>
+        <button class="method" type="button" role="radio" aria-checked="true" data-method="advanced">Advanced</button>
+        <button class="method" type="button" role="radio" aria-checked="false" data-method="expert">Expert</button>
+        <button class="method" type="button" role="radio" aria-checked="false" data-method="master">Master</button>
+        <button class="method" type="button" role="radio" aria-checked="false" data-method="extreme">Extreme</button>
+      </div>
+      <div class="method-note"><span id="methodBadge" class="badge proof"></span><p id="methodNote"></p></div>
+      <div class="seed-row">
+        <label class="seed" for="seedInput">Seed
+          <input id="seedInput" title="Generate picks a fresh seed. Paste a saved seed and choose Use seed to replay." class="field" type="text" spellcheck="false" autocomplete="off" maxlength="96">
+        </label>
+        <button id="reuse" class="btn" type="button" title="Use the seed in the box">Use seed</button>
+        <button id="generateBtn" class="btn primary go" type="button">Generate ↻</button>
+      </div>
+    </div>
+
+    <div class="gen-split">
+    <div class="sheet-stage">
+      <div id="board" class="sheet" aria-label="Generated 9 by 9 board"></div>
+    </div>
+
+    <section class="panel sim" aria-labelledby="simTitle">
+      <div class="sim-head">
+        <h2 id="simTitle"><span id="simLabel">3D solution</span> <span id="simCount" class="count"></span></h2>
+        <div id="transport" class="btn-row" hidden>
+          <button id="simPrevBtn" class="btn sm" type="button" aria-label="Previous step">←</button>
+          <button id="simPlayBtn" class="btn sm primary" type="button">Play</button>
+          <button id="simNextBtn" class="btn sm" type="button" aria-label="Show first fold or animate next step">→</button>
+        </div>
+      </div>
+      <label id="solutionRow" hidden>Solution technique <select class="field" id="solutionType"></select></label>
+      <p id="simInstruction" class="sim-text" aria-live="polite"></p>
+      <div id="viewer" hidden>
+        <canvas id="movie" width="900" height="840" aria-label="Paper folding in 3D. The dashed line marks the crease. The arrow points toward the moving part for a fold underneath the visible face. A flap shown from the back turns across the line."></canvas>
+        <input id="timeline" aria-label="Scrub through the solution" type="range" min="0" max="1" step=".001" value="0">
+        <div class="movie-foot"><span class="label">Dashed line · crease</span>
+          <button class="btn sm" id="record" type="button" title="Record one full playback in this tab" hidden>Save video</button>
+        </div>
+      </div>
+    </section>
+    </div>
+  </section>
+
+  <aside class="mf-side" aria-label="Checks, notation and certificate">
+    <section class="panel" id="checkpoint" hidden>
+      <div class="panel-head"><h2>Marked checkpoint</h2></div>
+      <p id="setup"></p>
+      <svg id="creaseMap" viewBox="-.16 -.16 9.32 9.32" role="img" aria-label="Crease map on the unfolded sheet"></svg>
+      <p>Use only the blue hinges on this map of the original sheet. Keep all other joints fixed. Flatten with the <strong style="color:#05835f">green</strong> triangle directly over the <strong style="color:#ba650b">orange</strong> one. Then use any folds to finish.</p>
+      <details><summary id="requirement"></summary><p id="why" class="note"></p></details>
+    </section>
+    <section class="panel" aria-labelledby="checksTitle">
+      <div class="panel-head"><h2 id="checksTitle">Checks</h2></div>
+      <div class="checks">
+        <div class="check"><span>Black area</span><span id="blackCount" class="v">0 / 16</span></div>
+        <div class="check"><span>White area</span><span id="whiteCount" class="v">0 / 16</span></div>
+        <div class="check"><span>Fold check</span><span id="foldStatus" class="v">not checked</span></div>
+      </div>
+      <p class="note" id="profile"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="notationTitle">
+      <div class="panel-head"><h2 id="notationTitle">Notation</h2><span class="label">9 × 9</span></div>
+      <textarea id="notation" readonly class="code" rows="9" spellcheck="false" aria-label="Generated grid notation"></textarea>
+      <div class="panel-foot slot-pick">
+        <label for="slotNumber">Puzzle</label>
+        <input id="slotNumber" class="field" type="number" min="1" max="100" value="89" inputmode="numeric">
+        <button id="saveSlotBtn" class="btn sm" type="button">Save to library</button>
+      </div>
+    </section>
+
+    <details class="panel" aria-labelledby="certTitle" open>
+      <summary><h2 id="certTitle">Solution certificate</h2><span class="chev" aria-hidden="true">›</span></summary>
+      <textarea id="certificate" class="code" rows="8" spellcheck="false" aria-label="Generation certificate"></textarea>
+      <div class="panel-foot">
+        <button id="validateFoldBtn" class="btn sm" type="button" title="Replay the certificate against this sheet">Check fold</button>
+        <span class="label">JSON · editable</span>
+      </div>
+    </details>
+  </aside>
+</main>
+
+<script src="triangleSolver.js"></script>
+<script src="board.js"></script>
+<script src="paperRaster.js"></script>
+<script src="foldMovie.js"></script>
+<script src="generator.js"></script>
+<script src="printSheet.js"></script>
+</body>
+</html>

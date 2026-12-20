@@ -5,12 +5,14 @@
   const size = Sheet.SIZE;
   const emptyGrid = Array.from({ length: size }, () => Array(size).fill("."));
 
-  const samples = {};
+  const samples = {},
+    sampleSolutions = {};
   const sampleSlots = [1, 25, 73];
 
   const storagePrefix = "foldstudio-v1-design-";
   // set once the designs in data/library.json have been copied into empty slots
   const libraryFlag = "foldstudio-v1-library-seeded";
+  const extensionFlag = "foldstudio-v1-library-100";
   const triangleTools = new Set(["w", "x", "wb"]);
   const toolNames = {
     ".": "blank",
@@ -222,7 +224,11 @@
     } catch {
       /* Ignore missing or unreadable metadata from other versions. */
     }
-    if (saved?.notation === serializeGrid(grid) && saved.seed && saved.level) {
+    const original = samples[activeSlot];
+    $("#loadOriginalBtn").hidden = !original || localStorage.getItem(storageKey(activeSlot)) === original;
+    const current = serializeGrid(grid);
+    if (current === original && saved?.notation !== current) saved = sampleSolutions[activeSlot];
+    if (saved?.notation === current && saved.seed && saved.level) {
       link.hidden = false;
       link.removeAttribute("target");
       link.href =
@@ -246,21 +252,22 @@
       if (!response.ok) return;
       const data = await response.json();
       const firstVisit = !localStorage.getItem(libraryFlag);
+      // Upgrade the old 88-puzzle collection once. Existing user designs
+      // and intentional deletions in the earlier slots stay untouched.
+      const extend = !localStorage.getItem(extensionFlag);
       let added = 0;
       for (const [slotText, design] of Object.entries(data.designs || {})) {
         const slot = validSlot(slotText);
         if (!slot || typeof design !== "string") continue;
         samples[slot] = serializeGrid(parseGrid(design));
-        if (firstVisit && !localStorage.getItem(storageKey(slot))) {
+        sampleSolutions[slot] = { ...data.solutions[slot], notation: samples[slot] };
+        if ((firstVisit || (extend && slot > 88)) && localStorage.getItem(storageKey(slot)) === null) {
           localStorage.setItem(storageKey(slot), design);
-          const solution = data.solutions[slot];
-          localStorage.setItem(
-            storageKey(slot) + "-solution",
-            JSON.stringify({ ...solution, notation: samples[slot] }),
-          );
+          localStorage.setItem(storageKey(slot) + "-solution", JSON.stringify(sampleSolutions[slot]));
           added++;
         }
       }
+      if (extend) localStorage.setItem(extensionFlag, "1");
       if (firstVisit) localStorage.setItem(libraryFlag, new Date().toISOString());
       renderSlotGrid();
       if (added) updateStatus(`Added ${added} designs from the library to empty slots`);
@@ -329,6 +336,13 @@
       );
       return;
     }
+    const existing = localStorage.getItem(storageKey(slot));
+    if (
+      existing &&
+      existing !== serializeGrid(grid) &&
+      !window.confirm("Replace saved puzzle " + slot + "?")
+    )
+      return;
     localStorage.setItem(storageKey(slot), serializeGrid(grid));
     activeSlot = slot;
     slotNumber.value = String(slot);
@@ -413,6 +427,7 @@
       count += 1;
     }
     renderSlotGrid();
+    showSource();
     updateStatus(`Imported ${count} saved design${count === 1 ? "" : "s"}`);
   }
 
@@ -550,6 +565,7 @@
   $("#sample25Btn").addEventListener("click", () => loadSample(25));
   $("#sample73Btn").addEventListener("click", () => loadSample(73));
   $("#saveSlotBtn").addEventListener("click", () => saveSlot(currentSlot()));
+  $("#loadOriginalBtn").addEventListener("click", () => loadSample(activeSlot));
   $("#loadSlotBtn").addEventListener("click", () => loadSlot(currentSlot()));
   $("#deleteSlotBtn").addEventListener("click", () => deleteSlot(currentSlot()));
   $("#exportSavedBtn").addEventListener("click", exportSavedDesigns);

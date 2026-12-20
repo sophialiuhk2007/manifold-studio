@@ -14,7 +14,10 @@ const { variants, keyFor } = Function(
 )();
 const { designs, solutions } = JSON.parse(read("data/library.json"));
 const variantsInLibrary = [];
-assert.equal(Object.keys(designs).length, 88);
+assert.deepEqual(
+  Object.keys(designs),
+  Array.from({ length: 100 }, (_, i) => String(i + 1)),
+);
 assert.deepEqual(Object.keys(solutions), Object.keys(designs));
 for (const [slot, notation] of Object.entries(designs)) {
   const g = notation.split("\n").map((r) => r.trim().split(/\s+/));
@@ -27,7 +30,7 @@ for (const [slot, notation] of Object.entries(designs)) {
   solver.replay(c.sequence, grid);
   variantsInLibrary.push(...variants(g));
 }
-console.log("All 88 library seeds reproduce distinct, solvable designs");
+console.log("All 100 library seeds reproduce distinct, solvable designs");
 // Independently track the actual ink through the animated hinges.
 const movie = read("foldMovie.js");
 const poseFor = Function(

@@ -88,7 +88,19 @@
     "85": ".   .   .   .   .   .   .   xSE X  \n.   wNW .   .   .   .   .   W   W  \n.   wSW .   .   .   .   .   .   .  \n.   .   W   X   X   .   xSE .   .  \n.   W   W   X   X   X   X   W   W  \n.   W   W   X   X   X   X   W   wNW\n.   wNE W   X   X   X   X   wNW .  \n.   .   .   .   wNE .   .   wSW .  \n.   .   .   .   .   .   .   W   wSW",
     "86": ".   .   .   .   wSE W   W   W   .  \n.   wSE xSW .   xNE X   X   X   .  \n.   .   .   .   .   xNE X   xNW .  \n.   .   .   .   .   .   X   X   .  \n.   .   .   .   .   .   X   X   .  \n.   .   .   X   W   W   W   W   .  \n.   .   .   X   W   W   W   W   .  \n.   .   .   X   W   W   W   W   .  \nX   X   xNW .   .   .   .   .   xNE",
     "87": ".   .   .   .   .   .   .   .   X  \n.   .   .   .   .   .   .   .   xNW\n.   .   X   X   W   W   W   W   xSW\nxSE X   X   X   W   W   W   wNE xNW\nX   X   X   X   .   .   .   .   .  \nX   X   X   X   .   .   .   .   .  \nW   W   W   W   .   .   .   .   .  \n.   W   W   W   .   .   .   .   wSW\nwNW .   .   .   .   .   .   .   wNE",
-    "88": "xSW .   .   .   .   .   xSE X   X  \n.   X   .   .   .   .   X   X   xNW\nW   W   .   .   .   .   W   W   .  \nW   W   X   .   .   xSE W   W   .  \nwNE W   X   .   xNE X   W   W   wSW\n.   wNE X   .   .   xNE W   W   W  \n.   .   wNE .   .   .   xNE X   X  \n.   .   .   .   .   .   .   xNE xNW\n.   .   .   .   .   .   .   .   xSW"
+    "88": "xSW .   .   .   .   .   xSE X   X  \n.   X   .   .   .   .   X   X   xNW\nW   W   .   .   .   .   W   W   .  \nW   W   X   .   .   xSE W   W   .  \nwNE W   X   .   xNE X   W   W   wSW\n.   wNE X   .   .   xNE W   W   W  \n.   .   wNE .   .   .   xNE X   X  \n.   .   .   .   .   .   .   xNE xNW\n.   .   .   .   .   .   .   .   xSW",
+    "89": "X   W   W   W   W   .   .   .   .  \n.   .   xNE X   X   .   .   .   .  \n.   .   .   xNE X   W   W   W   W  \n.   .   .   .   xNE W   W   W   W  \n.   .   .   .   .   W   W   W   W  \n.   .   .   .   .   X   X   X   X  \n.   .   .   .   .   xNE X   X   X  \n.   .   .   .   .   .   xNE X   X  \n.   .   .   .   .   .   .   xNE .  ",
+    "90": ".   W   W   W   W   X   X   X   X  \n.   .   .   .   wNE X   X   X   X  \nxSE .   .   .   .   X   X   X   xNW\nX   .   .   .   .   X   X   xNW .  \nW   .   .   .   .   W   wNW .   .  \n.   .   .   .   .   wNW .   .   .  \n.   .   .   .   wSE wSW .   .   .  \n.   W   W   wNW wNE W   wSW .   .  \n.   W   wNW .   .   wNE W   xSW .  ",
+    "91": "X   X   xSW .   .   .   .   .   .  \nX   X   X   W   W   .   .   .   .  \nX   X   X   W   W   wSW .   .   wSE\n.   .   .   .   .   .   X   W   .  \n.   .   .   .   .   .   X   W   W  \n.   .   .   .   .   .   X   .   .  \nxSW .   .   .   .   xSE X   .   .  \nxNW xNE X   W   W   W   wNW wNE W  \n.   .   xNE W   W   wNW .   .   wNE",
+    "92": ".   .   .   .   wSE X   X   X   X  \n.   .   .   W   W   X   X   X   X  \nW   W   wNW .   .   .   .   wNE W  \nwNE wNW .   .   .   .   .   .   wNE\nwSE xSW .   .   .   .   .   .   xSE\nW   X   xSW .   .   .   .   xSE X  \n.   .   W   W   W   X   xNW xNE X  \n.   .   .   W   W   xNW .   .   xNE\n.   .   .   W   wNW .   .   .   .  ",
+    "93": ".   .   .   wNE X   X   X   X   .  \n.   .   .   .   X   X   X   X   .  \n.   .   .   .   .   .   .   .   .  \n.   .   .   wSE .   .   .   .   .  \n.   W   W   .   .   .   .   .   W  \n.   W   W   W   .   .   .   .   W  \n.   W   W   W   X   X   X   X   W  \n.   .   .   wNE X   X   X   X   .  \n.   .   .   .   wNE W   W   W   .  ",
+    "94": ".   .   .   .   .   .   .   .   .  \n.   .   .   .   .   .   .   .   .  \n.   .   wSE .   W   .   .   .   .  \nwNE X   .   .   X   X   X   W   W  \n.   X   .   .   X   X   X   W   W  \n.   xNE .   .   X   X   X   W   W  \n.   xSE xSW xSE X   X   X   W   W  \nW   W   wNW wNE W   .   .   .   .  \nW   wNW .   .   wNE .   .   .   .  ",
+    "95": ".   .   W   X   .   .   .   .   .  \n.   .   wNE X   .   .   .   W   W  \n.   .   .   wNE .   .   .   X   X  \nW   W   .   .   W   X   X   X   X  \nW   W   .   .   W   X   X   X   X  \n.   .   .   .   .   X   xNW xNE X  \n.   .   .   .   .   .   .   .   W  \nW   W   wNW wNE .   .   .   .   W  \nxNE xNW .   .   .   .   .   .   W  ",
+    "96": ".   X   xSW .   .   .   xNE X   X  \n.   .   .   .   .   .   .   .   .  \n.   .   .   .   .   .   .   .   wSE\n.   .   .   .   .   .   .   wSE W  \n.   .   .   wSW .   .   wSE W   W  \n.   wSE wNW .   W   X   X   X   X  \nwSE wNW .   wSE W   X   X   X   X  \n.   .   wSE W   W   X   X   X   X  \nwSW wSE W   W   W   .   .   .   .  ",
+    "97": "xNE X   .   .   .   wSE W   xSW xSE\n.   xNE X   W   W   W   W   xNW .  \n.   .   .   .   xNE X   xNW .   .  \n.   .   .   .   .   xNE .   .   .  \n.   .   .   .   X   X   X   wNW .  \n.   .   .   .   X   X   X   .   .  \n.   .   X   W   W   W   W   .   .  \n.   .   X   W   W   .   .   wSW .  \n.   .   X   W   W   .   .   W   wSW",
+    "98": "wSW wSE W   .   .   .   wNE W   W  \n.   .   .   .   .   .   .   W   W  \n.   .   .   .   .   .   wSE W   W  \n.   .   wNE .   .   X   X   X   X  \n.   .   .   W   .   X   X   X   X  \n.   .   wSE .   .   .   xNE X   X  \n.   wSE W   .   .   .   .   X   X  \nwSE X   X   .   .   .   .   W   W  \nW   X   xNW .   .   .   .   .   .  ",
+    "99": "X   X   xSW .   .   .   .   .   wSE\nwNE W   W   xSW .   .   X   W   .  \n.   W   W   X   xNW .   X   W   W  \n.   W   W   xNW .   .   .   W   W  \n.   W   W   .   .   .   .   W   W  \nxSE X   X   .   .   .   .   X   xNW\nX   xNW .   xSW .   .   .   xNW .  \nxNW .   xSE .   .   .   xNW .   .  \n.   xSE xNW .   .   .   .   .   .  ",
+    "100": "X   xSW .   .   .   .   .   .   .  \nX   X   xSW .   .   .   xSW .   .  \nX   X   X   .   .   .   .   xSW .  \nwNE W   W   .   .   .   .   W   wSW\n.   W   W   xSW .   .   X   W   W  \n.   W   W   X   xSW .   X   W   W  \nwSE W   W   xNW .   .   X   W   .  \nX   X   xNW .   .   .   .   .   wNE\n.   .   .   .   .   .   .   .   .  "
   },
   "solutions": {
     "1": {
@@ -529,6 +541,66 @@
     "88": {
       "level": "extreme",
       "seed": "extreme-folds-auto-folio-21",
+      "version": 12
+    },
+    "89": {
+      "level": "beginner",
+      "seed": "beginner-folds-auto-folio-89-1",
+      "version": 12
+    },
+    "90": {
+      "level": "beginner",
+      "seed": "beginner-folds-auto-folio-90-5",
+      "version": 12
+    },
+    "91": {
+      "level": "intermediate",
+      "seed": "intermediate-folds-auto-folio-91-3",
+      "version": 12
+    },
+    "92": {
+      "level": "intermediate",
+      "seed": "intermediate-folds-auto-folio-92-1",
+      "version": 12
+    },
+    "93": {
+      "level": "advanced",
+      "seed": "advanced-folds-single-folio-93-10",
+      "version": 12
+    },
+    "94": {
+      "level": "advanced",
+      "seed": "advanced-folds-packet-folio-94-2",
+      "version": 12
+    },
+    "95": {
+      "level": "expert",
+      "seed": "expert-folds-swivel-folio-95-2",
+      "version": 12
+    },
+    "96": {
+      "level": "expert",
+      "seed": "expert-folds-auto-folio-96-2",
+      "version": 12
+    },
+    "97": {
+      "level": "master",
+      "seed": "master-folds-auto-folio-97-10",
+      "version": 12
+    },
+    "98": {
+      "level": "master",
+      "seed": "master-folds-auto-folio-98-6",
+      "version": 12
+    },
+    "99": {
+      "level": "extreme",
+      "seed": "extreme-folds-auto-folio-99-3",
+      "version": 12
+    },
+    "100": {
+      "level": "extreme",
+      "seed": "extreme-folds-auto-folio-100-9",
       "version": 12
     }
   }

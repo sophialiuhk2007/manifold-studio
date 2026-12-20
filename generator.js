@@ -154,7 +154,8 @@
     }
   }
 
-  const libraryVariants = [];
+  const libraryVariants = [],
+    extensionVariants = [];
   const levels = ["beginner", "intermediate", "advanced", "expert", "master", "extreme"];
   const freshLevels = [...levels, "classic", "gentle"];
   const descriptions = {
@@ -288,7 +289,11 @@
   async function prepare() {
     const library = await loadCorpusDesigns();
     if (!library.length) throw Error("Could not read the puzzle library.");
-    if (!libraryVariants.length) for (const { grid } of library) libraryVariants.push(...variants(grid));
+    // Keep the seeded search identical for earlier seeds. Screen fresh
+    // draws against the extra sheets after the deterministic search.
+    if (!libraryVariants.length)
+      for (const { id, grid } of library)
+        (Number(id) <= 88 ? libraryVariants : extensionVariants).push(...variants(grid));
   }
   function display({ grid: next, certificate: proof }) {
     const list = TriangleSolver.solutions(proof, next);
@@ -413,7 +418,13 @@
         const eligible =
           c.verifiedLevel ||
           (["expert", "master", "extreme"].includes(c.level) && c.checks.wholeFolds?.status === "blocked");
-        if (!reuse && (!eligible || recent.includes(keyFor(result.grid)))) continue;
+        if (
+          !reuse &&
+          (!eligible ||
+            recent.includes(keyFor(result.grid)) ||
+            !TriangleSolver.distinct(result.grid, extensionVariants))
+        )
+          continue;
         display(result);
         return;
       }

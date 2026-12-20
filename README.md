@@ -16,7 +16,7 @@ From the repository root, run `python3 -m http.server 8080 --bind 127.0.0.1` and
 
 ## Original library
 
-All 88 puzzles were generated specifically for this collection. Slots 1–12 are Beginner, 13–24 Intermediate, 25–40 Advanced, 41–56 Expert, 57–72 Master and 73–88 Extreme. The remaining slots start empty. Select a saved sheet and follow its solution link to see its animation and certificate. Editing the grid hides the link until it matches again.
+All 100 puzzles were generated specifically for this collection. Slots 1–12 are Beginner, 13–24 Intermediate, 25–40 Advanced, 41–56 Expert, 57–72 Master and 73–88 Extreme. Slots 89–100 add two puzzles per level in the same order. Existing personal designs stay in their slots. Use **Load original** to see a bundled puzzle if its slot has been edited or cleared. Select a saved sheet and follow its solution link to see its animation and certificate. Editing the grid hides the link until it matches again.
 
 Each entry in `data/library.json` contains a sheet and a reproducible solution seed. The test suite checks the seed, both exposed faces, the rigidity of the animated mesh and separation from every other library sheet across rotations, reflections and colour swaps. Run `node check-manifold.cjs` using Node.js 22 or newer.
 

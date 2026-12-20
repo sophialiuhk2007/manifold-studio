@@ -88,11 +88,12 @@
       <div class="panel-head"><h2 id="libraryTitle">Library</h2><span id="slotStatus" class="label">0 saved</span></div>
       <div class="slot-pick">
         <label for="slotNumber">Puzzle</label>
-        <input id="slotNumber" class="field" type="number" min="1" max="100" value="89" inputmode="numeric">
+        <input id="slotNumber" class="field" type="number" min="1" max="100" value="1" inputmode="numeric">
         <button id="saveSlotBtn" class="btn primary sm" type="button">Save</button>
         <button id="loadSlotBtn" class="btn sm" type="button">Load</button>
         <button id="deleteSlotBtn" class="btn sm danger" type="button">Delete</button>
       </div>
+      <button id="loadOriginalBtn" class="btn sm quiet" type="button" hidden>Load original</button>
       <a id="sourceSolution" class="video-link" hidden target="_blank" rel="noopener noreferrer"></a>
       <div id="slotGrid" class="slot-grid" aria-label="Saved puzzle slots"></div>
       <div class="slot-meta">

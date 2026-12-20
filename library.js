@@ -24,7 +24,7 @@ const PuzzleLibrary = (() => {
 
   async function load() {
     // A stale CDN or browser response can contain the earlier 88 designs.
-    const url = "data/library.json?v=100-2";
+    const url = "data/library.json?v=studio";
     for (const path of [url, url + "&retry=" + Date.now()]) {
       try {
         const response = await fetch(path, { cache: "no-store" });

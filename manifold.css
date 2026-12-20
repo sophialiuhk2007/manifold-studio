@@ -771,3 +771,84 @@ select.field { color:var(--ink); background:var(--card); border:1px solid var(--
 #film canvas,#film input {display:block;width:min(100%,72vh);margin:.6rem auto;}
 #saved {max-width:13rem;}
 #choices button {min-width:2.15rem;}
+
+/* Keep the same header footprint across tools while puzzle status changes. */
+@media screen and (min-width: 721px) {
+  .mf-top { padding-block: .45rem; }
+  .mf-brand h1 { font-size: 1.32rem; }
+  .mf-status { line-height: 1.2; min-height: 1.2em; }
+}
+
+@media screen {
+  .generator :is(.mf-stage, .mf-side, .gen-split) { gap: .75rem; }
+  .generator .panel { padding: .7rem .8rem; }
+  .generator .controls { gap: .45rem; padding: .55rem .7rem; }
+  .generator .method { min-height: 30px; padding: .2rem; font-size: .95rem; }
+  .generator .method-note { font-size: .925rem; line-height: 1.25; }
+  .generator .panel-head { margin-bottom: .4rem; }
+  .generator .check { padding-block: .3rem; }
+  .generator .note { margin-top: .4rem; line-height: 1.28; }
+  .generator .code { display: block; padding: .55rem; line-height: 1.5; }
+  .generator .panel-foot { margin-top: .55rem; }
+  .generator #notation { white-space: pre; }
+}
+@media screen and (max-width: 1220px) {
+  .generator #notation { font-size: .69rem; padding-inline: .35rem; }
+}
+@media screen and (max-width: 1020px) {
+  .generator .mf-main { grid-template-columns: minmax(0, 1fr); padding: .75rem; gap: .75rem; }
+  .generator .sheet-stage { padding: .625rem; }
+}
+@media screen and (min-width: 701px) and (max-width: 1020px) {
+  .generator .gen-split, .generator .mf-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .generator .mf-side details { grid-column: 1 / -1; }
+}
+@media screen and (min-width: 760px) {
+  .generator .methods { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media screen and (min-width: 370px) and (max-width: 560px) {
+  .generator .methods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Let the sheet and playback use the space left by the actual controls.
+   Short windows can scroll, as can the expanded certificate. */
+@media screen and (min-width: 1021px) {
+  .generator {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100svh;
+    min-height: 41rem;
+  }
+  .generator .mf-main {
+    width: 100%;
+    max-height: 49rem;
+    grid-template-columns: minmax(0, 1fr) clamp(18rem, 24vw, 21rem);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 1rem;
+    padding: .75rem 1rem;
+  }
+  .generator .mf-stage {
+    align-self: stretch;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .generator .gen-split { align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+  .gen-split .sheet-stage { container-type: size; padding: .75rem; }
+  .gen-split .sheet { width: min(100cqw, 100cqh); }
+  .gen-split .sim {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: .35rem;
+  }
+  .gen-split .sim-head { margin: 0; align-items: center; gap: .3rem; }
+  .gen-split #solutionRow { flex-wrap: nowrap; white-space: nowrap; margin: 0; font-size: .925rem; }
+  .gen-split #solutionType { padding: .32rem; }
+  .gen-split .sim-text { font-size: .95rem; line-height: 1.25; min-height: 2.5em; }
+  .gen-split #viewer {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+  .gen-split #movie { place-self: center; width: auto; max-width: 100%; max-height: 100%; }
+  .gen-split #timeline { display: block; margin: .35rem 0; }
+}

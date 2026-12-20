@@ -229,7 +229,7 @@
       link.hidden = false;
       link.removeAttribute("target");
       link.href =
-        "generator.html?v=100-2#" +
+        "generator.html?v=studio#" +
         new URLSearchParams({
           seed: saved.seed,
           level: saved.level,

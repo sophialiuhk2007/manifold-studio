@@ -25,6 +25,13 @@ jobs:
           cp board.js library.js designer.js generator.js triangleSolver.js printSheet.js _site/
           cp paperRaster.js foldMovie.js layerPuzzle.js layerPlayer.js challenges.js _site/
           cp data/library.json _site/data/
+          # All three tools must navigate to the same release, even with a warm cache.
+          sed -i "s/?v=studio/?v=$GITHUB_SHA/g" _site/*.html _site/*.js
+          for page in _site/*.html; do
+            for target in index.html generator.html challenges.html manifold.css; do
+              grep -Fq "href=\"$target?v=$GITHUB_SHA\"" "$page"
+            done
+          done
       - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: _site

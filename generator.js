@@ -199,7 +199,7 @@
         }
       };
       try {
-        worker = new Worker("triangleSolver.js");
+        worker = new Worker("triangleSolver.js?v=studio");
         worker.onmessage = ({ data }) => {
           worker.terminate();
           if (data.error) reject(Error(data.error));

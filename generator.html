@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manifold Studio · Puzzle generator</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='7' fill='%23d4518a'/%3E%3Crect x='7' y='7' width='9' height='9' rx='1.2' fill='%2324201f'/%3E%3Cpath d='M18 7h9v9z' fill='%23fbf8f2'/%3E%3Cpath d='M19 34 34 19v8a7 7 0 0 1-7 7z' fill='%23ee9fc2'/%3E%3Cpath d='M19 34 34 19H19z' fill='%23e6ded3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="manifold.css?v=100-2">
+<link rel="stylesheet" href="manifold.css?v=studio">
 </head>
-<body>
+<body class="generator">
 <header class="mf-top">
   <div class="mf-brand">
     <svg class="mf-mark" viewBox="0 0 34 34" aria-hidden="true">
@@ -23,9 +23,9 @@
     </div>
   </div>
   <nav class="mf-tabs" aria-label="Manifold tools">
-    <a href="index.html?v=100-2">Design</a>
-    <a href="generator.html?v=100-2" aria-current="page">Generate</a>
-    <a href="challenges.html">Layer puzzles</a>
+    <a href="index.html?v=studio">Design</a>
+    <a href="generator.html?v=studio" aria-current="page">Generate</a>
+    <a href="challenges.html?v=studio">Layer puzzles</a>
   </nav>
   <div class="mf-actions">
     <button id="printBtn" class="btn" type="button">Print</button>
@@ -103,7 +103,7 @@
       </div>
     </section>
 
-    <details class="panel" aria-labelledby="certTitle" open>
+    <details class="panel" aria-labelledby="certTitle">
       <summary><h2 id="certTitle">Solution certificate</h2><span class="chev" aria-hidden="true">›</span></summary>
       <textarea id="certificate" class="code" rows="8" spellcheck="false" aria-label="Generation certificate"></textarea>
       <div class="panel-foot">
@@ -114,12 +114,12 @@
   </aside>
 </main>
 
-<script src="triangleSolver.js"></script>
-<script src="board.js"></script>
-<script src="paperRaster.js"></script>
-<script src="foldMovie.js"></script>
-<script src="library.js?v=100-2"></script>
-<script src="generator.js?v=100-2"></script>
-<script src="printSheet.js"></script>
+<script src="triangleSolver.js?v=studio"></script>
+<script src="board.js?v=studio"></script>
+<script src="paperRaster.js?v=studio"></script>
+<script src="foldMovie.js?v=studio"></script>
+<script src="library.js?v=studio"></script>
+<script src="generator.js?v=studio"></script>
+<script src="printSheet.js?v=studio"></script>
 </body>
 </html>

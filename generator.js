@@ -163,9 +163,9 @@
       "Work across stacked layers on both diagonals. A simple corner is a single triangular layer.",
     advanced:
       "Move one connected flap while other layers stay put. Whole-stack folds cannot solve the sheet.",
-    expert: "Solve a marked pocket or swivel fold.",
-    master: "Spread two pockets together on a single moving edge.",
-    extreme: "Solve linked pockets or a square twist.",
+    expert: "The walkthrough uses a pocket squash or a swivel fold.",
+    master: "The walkthrough spreads two pockets along a shared crease.",
+    extreme: "The walkthrough uses linked pockets or a square twist.",
     classic: "Replay an earlier Classic sheet.",
     gentle: "Replay an earlier Gentle sheet.",
   };
@@ -217,73 +217,16 @@
     });
   }
   const picker = $("#solutionType");
-  function challenge(q) {
-    $("#checkpoint").hidden = !q;
-    if (!q) return;
-    function shape(id, color) {
-      const n = id - 1,
-        x = (n >> 2) % 9,
-        y = Math.floor(n / 36),
-        e = n % 4;
-      const p = [
-        [x, y],
-        [x + 1, y],
-        [x + 1, y + 1],
-        [x, y + 1],
-      ];
-      return (
-        '<polygon fill="' +
-        color +
-        '" points="' +
-        [p[e], p[(e + 1) % 4], [x + 0.5, y + 0.5]].join(" ") +
-        '"/>'
-      );
-    }
-    let art = "";
-    for (let i = 0; i <= 9; i++)
-      art += '<path stroke="#c4baad" stroke-width=".022" d="M0 ' + i + "H9 M" + i + ' 0V9"/>';
-    function line(a, b, color, width = 0.065) {
-      art += '<path stroke="' + color + '" stroke-width="' + width + '" d="M' + a + "L" + b + '"/>';
-    }
-    const setup = [];
-    for (const f of q.setup) {
-      if (f.kind === "tuck") {
-        for (const end of q.tuck.ends) line(q.tuck.pivot, end, "#b03870");
-        setup.push(
-          "Use the pink lines and the folded edge. The two tips must end up between the original skins with their printed sides facing each other.",
-        );
-      } else {
-        const x = f.axis === "x",
-          v = f.line;
-        line(x ? [v, 0] : [0, v], x ? [v, 9] : [9, v], "#95724c", 0.09);
-        const edge = (x ? ["left", "right"] : ["top", "bottom"])[+(f.side === "max")];
-        setup.push("Fold the " + edge + " edge underneath on the tan line.");
-      }
-    }
-    art += shape(q.upper, "#05835f") + shape(q.lower, "#ee942e");
-    for (const l of q.lines) line(l.a, l.b, "#25558c");
-    for (const p of q.junctions)
-      art += '<circle fill="#25558c" cx="' + p[0] + '" cy="' + p[1] + '" r=".12"/>';
-    $("#creaseMap").innerHTML = art;
-    $("#setup").textContent = setup.join(" ") || "Begin with the sheet flat, printed side up.";
-    $("#requirement").textContent = q.name;
-    $("#why").textContent =
-      "At every blue dot, the solver checked every subset of hinges. Only the unchanged and fully changed arrangements can lie flat. The marked pair forces the change along all " +
-      q.lines.length +
-      " segments. This verifies the fold geometry between flat stops. The colours alone may allow easier solutions.";
-  }
   function guide(proof) {
-    const { level, verifiedLevel, checkpoint: q } = proof;
+    const { level, verifiedLevel } = proof;
     const badge = $("#methodBadge");
-    badge.textContent = q ? "Verified with marks" : verifiedLevel ? "Verified level" : "Solution checked";
+    badge.textContent = verifiedLevel ? "Verified level" : "Solution checked";
     badge.className = "badge " + (verifiedLevel ? "proof" : "area");
-    $("#methodNote").textContent = q
-      ? q.name + " · Complete the marked checkpoint first, then finish the black and white square."
-      : descriptions[level];
+    $("#methodNote").textContent = descriptions[level];
     const n = proof.sequence.length + " moves. ";
-    if (q)
+    if (!verifiedLevel && proof.checks.wholeFolds?.status === "blocked")
       return (
-        n + "The level depends on the marked checkpoint. Whole-stack folds alone also fail the colour test."
+        n + "Whole-stack folds alone cannot solve this sheet. Other solutions may use different techniques."
       );
     if (!verifiedLevel) return n + "The solution replays successfully. Easier solutions may exist.";
     return (
@@ -361,7 +304,6 @@
     remember(next);
   }
   function showSolution(next, proof) {
-    challenge(proof.checkpoint);
     const movie = TriangleSolver.replay(proof.sequence, next);
     grid = next;
     renderBoard();
@@ -467,7 +409,11 @@
           if (reuse) throw Error("No suitable sequence for this seed. Try Generate.");
           continue;
         }
-        if (!reuse && (!result.certificate.verifiedLevel || recent.includes(keyFor(result.grid)))) continue;
+        const c = result.certificate;
+        const eligible =
+          c.verifiedLevel ||
+          (["expert", "master", "extreme"].includes(c.level) && c.checks.wholeFolds?.status === "blocked");
+        if (!reuse && (!eligible || recent.includes(keyFor(result.grid)))) continue;
         display(result);
         return;
       }
@@ -493,11 +439,6 @@
       if (proof.simulationType === "triangle") {
         if (!freshLevels.includes(method)) throw Error("Select a generated puzzle.");
         const movie = TriangleSolver.replay(proof.sequence, grid);
-        if (
-          certificate.checkpoint &&
-          JSON.stringify(TriangleSolver.checkpoint(movie)) !== JSON.stringify(certificate.checkpoint)
-        )
-          throw Error("This solution misses the marked checkpoint.");
         if (JSON.stringify(proof.sequence) !== JSON.stringify(certificate.sequence)) {
           delete certificate.focus;
           delete certificate.preparation;

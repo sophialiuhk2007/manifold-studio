@@ -731,10 +731,6 @@ select.field { color:var(--ink); background:var(--card); border:1px solid var(--
 }
 #solutionRow { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; margin:.65rem 0; }
 #solutionType { max-width:100%; min-width:0; flex:auto; }
-#checkpoint p { font-size:1rem; line-height:1.32; margin:.6rem 0; }
-#checkpoint summary { cursor:pointer; font-weight:500; }
-#creaseMap { width:min(100%,18rem); display:block; margin:.6rem auto; background:#faf8f2; }
-.mf-tabs { max-width:100%; flex-wrap:wrap; }
 .layers { max-width:72rem; margin:auto; display:grid; gap:1.1rem; padding:clamp(.65rem,2vw,1.6rem); }
 .layers .panel {min-width:0;}
 .layers .btn-row {margin-top:.85rem;flex-wrap:wrap;}
@@ -746,10 +742,3 @@ select.field { color:var(--ink); background:var(--card); border:1px solid var(--
 #film canvas,#film input {display:block;width:min(100%,72vh);margin:.6rem auto;}
 #saved {max-width:13rem;}
 #choices button {min-width:2.15rem;}
-
-#paper-checkpoint {display:none;}
-@media print {
-  body > #paper-checkpoint:not(:empty) {display:flex!important;align-items:center;gap:6mm;margin:3mm auto 0;width:175mm;font:10pt/1.2 Georgia,serif;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
-  #paper-checkpoint svg {width:47mm;flex:none;background:#faf8f2;}
-  #paper-checkpoint p {margin-top:2mm;}
-}

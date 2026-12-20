@@ -21,9 +21,7 @@
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.id = "paper-print";
   svg.setAttribute("viewBox", "-6 -6 102 102");
-  const rules = document.createElement("section");
-  rules.id = "paper-checkpoint";
-  document.body.append(settings, svg, rules);
+  document.body.append(settings, svg);
   function refresh() {
     svg.style.width = svg.style.height = (mm * 102) / 90 + "mm";
     let art = '<rect width="90" height="90" fill="#d4518a"/>';
@@ -74,24 +72,6 @@
           '" stroke="#25232a" stroke-width=".16"/>';
       }
     svg.innerHTML = art;
-    rules.replaceChildren();
-    const panel = document.getElementById("checkpoint");
-    if (panel && !panel.hidden) {
-      const map = panel.querySelector("svg").cloneNode(true);
-      map.removeAttribute("id");
-      const instructions = document.createElement("div");
-      const heading = document.createElement("strong");
-      heading.textContent = panel.querySelector("summary").textContent + " · Marked checkpoint";
-      instructions.append(
-        heading,
-        ...[...panel.querySelectorAll(":scope > p")].map((p) => {
-          const text = p.cloneNode(true);
-          text.removeAttribute("id");
-          return text;
-        }),
-      );
-      rules.append(map, instructions);
-    }
   }
   window.addEventListener("beforeprint", refresh);
   trigger.onclick = () => {

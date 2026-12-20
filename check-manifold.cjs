@@ -20,7 +20,7 @@ for (const [slot, notation] of Object.entries(designs)) {
   const g = notation.split("\n").map((r) => r.trim().split(/\s+/));
   const { seed, level, version } = solutions[slot];
   const { grid, certificate: c } = solver.draw(seed, level, [], version, seed.split("-")[2]);
-  assert(c.verifiedLevel);
+  assert.equal(c.verifiedLevel, !["expert", "master", "extreme"].includes(c.level));
   assert.deepEqual(grid, g, seed);
   assert.deepEqual(sheet.areaCounts(grid), { black: 16, white: 16 });
   assert(solver.distinct(g, variantsInLibrary));
@@ -162,26 +162,25 @@ for (const level of ["beginner", "intermediate", "advanced", "expert", "master",
     keys.add(keyFor(grid));
     n++;
     if (n <= 2) assert.deepEqual(run(), r);
-    assert(c.verifiedLevel);
+    assert.equal(c.verifiedLevel, !["expert", "master", "extreme"].includes(c.level));
     const movie = solver.replay(c.sequence, grid);
     if (["expert", "master", "extreme"].includes(level)) {
-      const q = solver.checkpoint(movie);
-      assert.deepEqual(q, c.checkpoint);
+      const q = solver.solutionGeometry(movie);
+      assert(!("checkpoint" in c));
       assert.equal(q.level, level);
-      assert.equal(q.mandatorySegments, q.lines.length);
+      assert(q.name.length > 0);
       assert.equal(q.junctions.length, level === "expert" ? 1 : 2);
       if (level === "extreme") assert(q.tuck.count > 0);
       assert(!c.sequence.some((f) => f.kind === "nested"));
       const view = movie.frames[q.step];
       const saved = view.after;
       view.after = view.before;
-      assert.equal(solver.checkpoint(movie), null);
+      assert.equal(solver.solutionGeometry(movie), null);
       view.after = saved;
     }
     if (n <= 6)
       for (const option of solver.solutions(c, grid)) {
-        const witness = solver.replay(option.proof.sequence, grid);
-        if (c.checkpoint) assert.deepEqual(solver.checkpoint(witness), c.checkpoint);
+        solver.replay(option.proof.sequence, grid);
         geometric(grid, option.proof);
       }
     assert.equal(c.level, level);
@@ -244,8 +243,9 @@ for (const focus of [
     const r = solver.draw(seed, level, variantsInLibrary, 12, focus);
     assert(r, seed);
     if (focus === "twist" || focus === "swivel") {
-      assert.equal(r.certificate.checkpoint.junctions.length, focus === "twist" ? 4 : 1);
-      assert.equal(r.certificate.checkpoint.level, level);
+      const geometry = solver.solutionGeometry(solver.replay(r.certificate.sequence, r.grid));
+      assert.equal(geometry.junctions.length, focus === "twist" ? 4 : 1);
+      assert.equal(geometry.level, level);
     }
     assert.equal(r.certificate.focus, focus);
     geometric(r.grid, r.certificate);

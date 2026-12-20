@@ -1423,13 +1423,11 @@ const TriangleSolver = (() => {
     if (!result || version !== 12) return result;
     const c = result.certificate;
     if (["expert", "master", "extreme"].includes(level)) {
-      const q = checkpoint(replay(c.sequence, result.grid));
+      const q = solutionGeometry(replay(c.sequence, result.grid));
       if (!q || q.level !== level || c.checks.wholeFolds?.status !== "blocked") return null;
-      c.checkpoint = q;
-      c.verifiedLevel = true;
+      c.verifiedLevel = false;
       c.checks.necessity =
-        "Only for the marked checkpoint. All linked junctions must change in one transition between flat states." +
-        (q.tuck ? " The setup also requires both tips inside the original skins." : "");
+        "Whole-stack folds alone are insufficient. The level describes the demonstrated solution. Alternative techniques may work.";
     } else if (level === "advanced") c.verifiedLevel = c.checks.wholeFolds?.status === "blocked";
     else if (level === "intermediate") c.verifiedLevel = c.checks.simpleCorners?.status === "blocked";
     return result;
@@ -1610,10 +1608,11 @@ const TriangleSolver = (() => {
     return null;
   }
 
+  // Classify the demonstrated solution only. This does not constrain the player.
   // Read the change of crease parity directly from signed material IDs.
   // In a flat placement, adjacent wedges occupy the same slot iff their
   // common edge is folded. Work in the prepared sheet's coordinate frame.
-  function checkpoint(movie) {
+  function solutionGeometry(movie) {
     const step = movie.frames.findIndex((v) => v.before);
     if (step < 0) return null;
     const view = movie.frames[step],
@@ -1651,7 +1650,7 @@ const TriangleSolver = (() => {
         }
       });
     }
-    // Reconstruct the actual setup at every marked endpoint. Only straight
+    // Reconstruct the actual setup at every changing endpoint. Only straight
     // strip folds and a possible inside reverse precede this transition.
     function placed(pt) {
       let [x, y] = pt;
@@ -1704,8 +1703,7 @@ const TriangleSolver = (() => {
         return null;
       if (group.length === 4) junctions.push([x, y]);
     }
-    // A single marked pair must overlap at the checkpoint. Propagate
-    // independently of macro names or the length of a proposed solution.
+    // Confirm the hinges of the demonstrated collapse form one connected pattern.
     const start = lines.findIndex(({ closed, u, v }) => {
       const ids = after[next[u]].map(Math.abs);
       return closed && Math.abs(ids.indexOf(u) - ids.indexOf(v)) === 1;
@@ -1716,9 +1714,6 @@ const TriangleSolver = (() => {
       for (const p of [lines[i].a, lines[i].b])
         if (p.every((v) => v > 0 && v < 9)) for (const e of incident.get(p.join())) required.add(e.index);
     if (required.size !== lines.length) return null;
-    const { u, v } = lines[start],
-      stack = after[next[u]],
-      upper = stack.findLast((id) => [u, v].includes(Math.abs(id)));
     // An inside turn has to put BOTH plies between the same stationary
     // skins. Check the entire reflected triangle, including signs and
     // layer order, independently of the operator used to get there.
@@ -1751,9 +1746,8 @@ const TriangleSolver = (() => {
         count++;
       }
       if (count !== 2 * k * k) return null;
-      const pivot = frame.world(d, 9 - k);
       if (!junctions.some(([x, y]) => frame.local(x, y)[0] === d)) return null;
-      tuck = { pivot, ends: [frame.world(d - k, 9), frame.world(d + k, 9)], count };
+      tuck = { count };
     }
     const level =
       tuck && junctions.length === 2
@@ -1764,10 +1758,7 @@ const TriangleSolver = (() => {
       level,
       tuck,
       step,
-      lines,
       junctions,
-      upper: Math.abs(upper),
-      lower: Math.abs(upper) === u ? v : u,
       name:
         tuck && junctions.length === 2
           ? "Inside reverse + spread"
@@ -1778,26 +1769,21 @@ const TriangleSolver = (() => {
               : step
                 ? "Pocket squash"
                 : "Swivel fold",
-      setup: movie.frames.slice(0, step).map((v) => v.fold),
-      mandatorySegments: required.size,
-      rule: "Between setup and the marked overlap only the blue segments can hinge. All other joints are locked. Each interior vertex admits only unchanged or fully changed parity at a flat stop.",
     };
   }
   // Look for alternate finishes. Search here is for positive witnesses only.
-  // Every offered sequence passes the full replay including the marked setup.
+  // Every offered sequence passes the full replay against the two exposed faces.
   function solutions(proof, grid) {
     const original = proof.sequence,
       opts = [],
       seen = new Set();
     if (proof.version < 12) return [{ label: "Saved solution", proof }];
-    const cut = proof.checkpoint ? proof.checkpoint.step + 1 : 0;
+    const base = replay(original, grid);
     const key = JSON.stringify(grid);
     function add(seq, label, first = false) {
       if (seen.has(label) || !seq.length || opts.length >= 6) return;
       try {
         const movie = replay(seq, grid);
-        if (proof.checkpoint && JSON.stringify(checkpoint(movie)) !== JSON.stringify(proof.checkpoint))
-          return;
         const c = {
           ...proof,
           sequence: seq,
@@ -1820,7 +1806,7 @@ const TriangleSolver = (() => {
       }
     }
     const title =
-      proof.checkpoint?.name ||
+      solutionGeometry(base)?.name ||
       {
         pleat: "Z-fold",
         offset: "Offset pleat",
@@ -1844,12 +1830,11 @@ const TriangleSolver = (() => {
       opts.push({ label, proof: { ...proof, focus: direct ? "single" : "crease", solution: label } });
       seen.add(label);
     }
-    const base = replay(original, grid).frames;
     // Rebuild each suffix from real stacks. Try opposite senses, omission,
     // another accessible flap, and different fold orders on the same sheet.
-    for (let i = cut; i < original.length && opts.length < 6; i++) {
+    for (let i = 0; i < original.length && opts.length < 6; i++) {
       const f = original[i],
-        before = base[i].stacks;
+        before = base.frames[i].stacks;
       if (!before) continue;
       function test(replacement, count, label) {
         if (seen.has(label)) return;
@@ -1888,7 +1873,7 @@ const TriangleSolver = (() => {
   }
 
   return {
-    checkpoint,
+    solutionGeometry,
     solutions,
     twistPoint,
     rngFromSeed,

@@ -10,9 +10,6 @@
   const sampleSlots = [1, 25, 73];
 
   const storagePrefix = "foldstudio-v1-design-";
-  // set once the designs in data/library.json have been copied into empty slots
-  const libraryFlag = "foldstudio-v1-library-seeded";
-  const extensionFlag = "foldstudio-v1-library-100";
   const triangleTools = new Set(["w", "x", "wb"]);
   const toolNames = {
     ".": "blank",
@@ -232,7 +229,7 @@
       link.hidden = false;
       link.removeAttribute("target");
       link.href =
-        "generator.html#" +
+        "generator.html?v=100-2#" +
         new URLSearchParams({
           seed: saved.seed,
           level: saved.level,
@@ -248,33 +245,20 @@
 
   async function seedLibrary() {
     try {
-      const response = await fetch("data/library.json", { cache: "no-cache" });
-      if (!response.ok) return;
-      const data = await response.json();
-      const firstVisit = !localStorage.getItem(libraryFlag);
-      // Upgrade the old 88-puzzle collection once. Existing user designs
-      // and intentional deletions in the earlier slots stay untouched.
-      const extend = !localStorage.getItem(extensionFlag);
-      let added = 0;
-      for (const [slotText, design] of Object.entries(data.designs || {})) {
-        const slot = validSlot(slotText);
-        if (!slot || typeof design !== "string") continue;
+      const data = await PuzzleLibrary.load();
+      const added = PuzzleLibrary.install(data, localStorage, storageKey);
+      for (const [slot, design] of Object.entries(data.designs)) {
         samples[slot] = serializeGrid(parseGrid(design));
         sampleSolutions[slot] = { ...data.solutions[slot], notation: samples[slot] };
-        if ((firstVisit || (extend && slot > 88)) && localStorage.getItem(storageKey(slot)) === null) {
-          localStorage.setItem(storageKey(slot), design);
-          localStorage.setItem(storageKey(slot) + "-solution", JSON.stringify(sampleSolutions[slot]));
-          added++;
-        }
       }
-      if (extend) localStorage.setItem(extensionFlag, "1");
-      if (firstVisit) localStorage.setItem(libraryFlag, new Date().toISOString());
+      $("#retryLibraryBtn").hidden = true;
       renderSlotGrid();
       if (added) updateStatus(`Added ${added} designs from the library to empty slots`);
       for (const slot of sampleSlots) $("#sample" + slot + "Btn").disabled = !samples[slot];
       showSource();
     } catch {
-      // The local editor also works offline.
+      updateStatus("Library update incomplete. Saved designs are still available.");
+      $("#retryLibraryBtn").hidden = false;
     }
   }
 
@@ -565,6 +549,7 @@
   $("#sample25Btn").addEventListener("click", () => loadSample(25));
   $("#sample73Btn").addEventListener("click", () => loadSample(73));
   $("#saveSlotBtn").addEventListener("click", () => saveSlot(currentSlot()));
+  $("#retryLibraryBtn").addEventListener("click", seedLibrary);
   $("#loadOriginalBtn").addEventListener("click", () => loadSample(activeSlot));
   $("#loadSlotBtn").addEventListener("click", () => loadSlot(currentSlot()));
   $("#deleteSlotBtn").addEventListener("click", () => deleteSlot(currentSlot()));

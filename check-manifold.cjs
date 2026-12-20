@@ -290,3 +290,48 @@ for (const kind of Object.keys(LayerPuzzle.catalogue)) {
   }
 }
 console.log("Layer puzzle geometry and uniqueness passed");
+
+// Simulate a profile which received the old file during the upgrade.
+// A failed download must not block the next upgrade or replace personal saves.
+async function checkLibraryUpgrade() {
+  const old = Object.fromEntries(Object.entries(designs).slice(0, 88));
+  const full = { designs, solutions };
+  const stale = { designs: old, solutions };
+  const replies = [stale, stale, stale, full];
+  const library = Function(
+    "Sheet",
+    "fetch",
+    read("library.js") + ";return PuzzleLibrary",
+  )(sheet, async () => ({ ok: true, json: async () => replies.shift() }));
+  const key = (n) => "test-design-" + n;
+  const saved = new Map(Object.entries(old).map(([n, grid]) => [key(n), grid]));
+  const storage = { getItem: (k) => saved.get(k) ?? null, setItem: (k, v) => saved.set(k, v) };
+  saved.set("foldstudio-v1-library-seeded", "yes");
+  saved.set("foldstudio-v1-library-100", "1");
+  await assert.rejects(library.load());
+  assert.throws(() => library.install(stale, storage, key));
+  assert.equal(saved.get("foldstudio-v1-library-100"), "1");
+  const data = await library.load();
+  assert.equal(library.install(data, storage, key), 12);
+  for (const [n, grid] of Object.entries(designs)) {
+    assert.equal(saved.get(key(n)), grid);
+    if (+n > 88) assert.equal(JSON.parse(saved.get(key(n) + "-solution")).seed, solutions[n].seed);
+  }
+  saved.delete(key(99));
+  assert.equal(library.install(full, storage, key), 0);
+  assert(!saved.has(key(99)));
+  saved.set("foldstudio-v1-library-100", "1");
+  for (let n = 89; n <= 100; n++) saved.delete(key(n));
+  saved.set(key(93), "personal");
+  saved.set(key(93) + "-solution", "my solution");
+  saved.delete(key(6));
+  assert.equal(library.install(full, storage, key), 11);
+  assert(!saved.has(key(6)));
+  assert.equal(saved.get(key(93)), "personal");
+  assert.equal(saved.get(key(93) + "-solution"), "my solution");
+  console.log("Cached library recovery and existing saves passed");
+}
+checkLibraryUpgrade().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

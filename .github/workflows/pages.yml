@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html generator.html challenges.html manifold.css _site/
-          cp board.js designer.js generator.js triangleSolver.js printSheet.js _site/
+          cp board.js library.js designer.js generator.js triangleSolver.js printSheet.js _site/
           cp paperRaster.js foldMovie.js layerPuzzle.js layerPlayer.js challenges.js _site/
           cp data/library.json _site/data/
       - uses: actions/upload-pages-artifact@v5.0.1

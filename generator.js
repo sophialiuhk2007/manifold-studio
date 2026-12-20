@@ -99,9 +99,7 @@
 
   async function loadCorpusDesigns() {
     if (corpusDesigns.length) return corpusDesigns;
-    const response = await fetch("data/library.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error("Could not load data/library.json.");
-    const data = await response.json();
+    const data = await PuzzleLibrary.load();
     const loaded = Object.entries(data.designs || {}).map(([id, text]) => {
       const parsed = parseGridText(text);
       const counts = colorAreaCounts(parsed);
